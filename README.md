@@ -1,3 +1,5 @@
+![CI](https://github.com/MoonisTirmizi/MoonisTirmizi.github.io/actions/workflows/ci.yml/badge.svg)
+
 # Moonis Tirmizi — Personal Portfolio
 
 A responsive, accessible student portfolio built for COP 3835. 
@@ -81,3 +83,16 @@ STILL REQUIRED:
 [ ] Verify five meaningful commits
 [ ] Update final ZIP with latest files
 [ ] Submit ZIP and both URLs through Canvas
+
+
+## CI/CD Pipeline
+
+This site is protected by an automated GitHub Actions pipeline that runs on every push and pull request:
+
+| Stage | Tool | What it does |
+|-------|------|--------------|
+| HTML/CSS validation | html5validator | Fails the build on invalid markup (it caught a duplicate meta description) |
+| Broken link check | Lychee | Fails the build if a link on the site is dead |
+| Secret scanning | Gitleaks | Scans code and commit history for leaked passwords, keys, and tokens |
+
+Changes are made on a branch, checked by the pipeline, and merged through a pull request. Merging to `main` automatically redeploys the site with GitHub Pages.
