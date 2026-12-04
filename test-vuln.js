@@ -1,2 +1,2 @@
 const userInput = location.hash;
-document.getElementById("out").innerHTML = userInput;
+document.getElementById("out").textContent = userInput;
