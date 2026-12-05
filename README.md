@@ -96,3 +96,16 @@ This site is protected by an automated GitHub Actions pipeline that runs on ever
 | Secret scanning | Gitleaks | Scans code and commit history for leaked passwords, keys, and tokens |
 
 Changes are made on a branch, checked by the pipeline, and merged through a pull request. Merging to `main` automatically redeploys the site with GitHub Pages.
+
+## Security Scanning
+
+Every pull request is scanned automatically with Gitleaks (secrets) and Semgrep (insecure code and workflow patterns). A failing scan blocks the merge.
+
+**Before:** the first scan flagged 5 unpinned GitHub Actions, which are a supply-chain risk.
+
+![Failed pull request check](semgrep-before-pr.png)
+![Scan summary: 5 findings](semgrep-before-scan.png)
+
+**After:** I pinned each action to a full commit SHA, and the scan now reports 0 findings.
+
+![Scan summary: 0 findings](semgrep-after-scan.png)
